@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "ml": {
+      "root": "mlservices",
+      "entrypoint": "app.py",
+      "functions": {
+        "app.py": {
+          "maxDuration": 60,
+          "excludeFiles": "{lstm_model.h5,tokenizer.pkl,max_len.pkl,qoute_dataset.csv,RNNimplementation.ipynb,train_model.py,__pycache__/**}"
+        }
+      },
+      "rewrites": [
+        { "source": "/api/:path(.*)?", "destination": "/:path" }
+      ]
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "ml" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

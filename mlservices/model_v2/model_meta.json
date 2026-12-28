@@ -1,0 +1,57 @@
+{
+  "model_name": "NextWord v2 Hybrid (Tied-LSTM + Tied-GRU + Kneser-Ney 4-gram)",
+  "trained_at": "2026-12-28T00:13:42.268791+00:00",
+  "quotes_count": 2923,
+  "vocab_size": 3593,
+  "min_freq": 2,
+  "seq_len": 24,
+  "embed_dim": 128,
+  "rnn_units": 192,
+  "epochs": {
+    "lstm": 9,
+    "gru": 11
+  },
+  "weights": {
+    "lstm": 0.35,
+    "gru": 0.35,
+    "kn4": 0.3
+  },
+  "validation_metrics_90_10": {
+    "tied_lstm": {
+      "ppl_invocab": 193.05,
+      "top1_all": 0.1178,
+      "top5_all": 0.2751,
+      "top1_invocab": 0.1288,
+      "top5_invocab": 0.3006,
+      "total_tokens": 9394,
+      "invocab_tokens": 8596
+    },
+    "tied_gru": {
+      "ppl_invocab": 191.76,
+      "top1_all": 0.1226,
+      "top5_all": 0.2818,
+      "top1_invocab": 0.134,
+      "top5_invocab": 0.3079,
+      "total_tokens": 9394,
+      "invocab_tokens": 8596
+    },
+    "kneser_ney_4gram": {
+      "ppl_invocab": 224.57,
+      "top1_all": 0.1284,
+      "top5_all": 0.2815,
+      "top1_invocab": 0.1403,
+      "top5_invocab": 0.3076,
+      "total_tokens": 9394,
+      "invocab_tokens": 8596
+    },
+    "hybrid_ensemble": {
+      "ppl_invocab": 154.98,
+      "top1_all": 0.1395,
+      "top5_all": 0.3073,
+      "top1_invocab": 0.1524,
+      "top5_invocab": 0.3359,
+      "total_tokens": 9394,
+      "invocab_tokens": 8596
+    }
+  }
+}
