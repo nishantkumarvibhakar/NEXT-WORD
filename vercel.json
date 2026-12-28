@@ -12,8 +12,8 @@
       "entrypoint": "app.py",
       "functions": {
         "app.py": {
-          "maxDuration": 60,
-          "excludeFiles": "{lstm_model.h5,tokenizer.pkl,max_len.pkl,qoute_dataset.csv,RNNimplementation.ipynb,train_model.py,__pycache__/**}"
+          "maxDuration": 30,
+          "excludeFiles": "{lstm_model.h5,tokenizer.pkl,max_len.pkl,qoute_dataset.csv,RNNimplementation.ipynb,train_model.py,model_utils.py,export_numpy.py,model_v2/*.weights.h5,__pycache__/**}"
         }
       },
       "rewrites": [
